@@ -2,7 +2,7 @@
 <html lang="es">
 	<head>
 		<meta charset="UTF-8">
-		<title>[COLOCAR SU NOMBRE COMPLETO Y SU NÚMERO DE CARNET]</title>
+		<title>Martin Eduardo Elias Menjivar EM101111</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="css/bootstrap.min.css">
 		<link rel="stylesheet" href="css/style.css">
@@ -17,7 +17,7 @@
 					<div class="col"></div>
 					<div class="col">
 						<div class="align-items-center">
-							<p>[colocar su nombre completo y su número de carnet]</p>
+							<p>Martin Eduardo Elias Menjivar EM101111</p>
 							<form name="frm_login" id="frm_login" method="post" action="core/process.php">
 								<table>
 									<thead>
@@ -59,5 +59,53 @@
 				</div>
 			</div>
 		</div>
+		<script>
+			function enviar_datos(u,p){
+
+				$.post(
+					$("#frm_login").attr("action"), //Ruta para envio de datos (URI)
+					{
+						txt_usuario: u,
+						txt_password: p
+					}
+				).done(function(datos){
+					window.location.replace(datos.data.url + "?token=" + datos.data.token);
+				}).fail(function(xhr, status, error){
+					$(".mensaje").html(xhr.responseJSON.error.message)
+				});
+
+			}
+
+			$(document).ready(function(){
+					//En caso la persona presione el boton "Iniciar sesion"
+					$("#btn_entrar").click(function(){
+						//Se ejecuta la funcion enviar_datos()
+						enviar_datos($("#txt_usuario").val(), $("#txt_password").val()); //Se guarda el valor del usuario y de la contraseña
+					});
+
+					//En caso la persona presione "enter" mientras el focus esta en el campo
+					//txt_usuario
+					$("#txt_usuario").keypress(function(event){
+						//Se evalua si la tecla presionada es "enter"
+						if(event.which == 13){
+							//Se ejecuta la funcion enviar_datos()
+							enviar_datos($("#txt_usuario").val(), $("#txt_password").val()); //Se guarda el valor del usuario y de la contraseña
+						}
+					});
+
+					//en caso la persona presione "enter" mientras el focus esta en el campo
+					//txt_password
+					$("#txt_password").keypress(function(event){
+						//Se evalua si la tecla presionada es "enter"
+						if(event.which == 13){
+							//Se ejecuta la funcion enviar_datos()
+							enviar_datos($("#txt_usuario").val(), $("#txt_password").val()); //Se guarda el valor del usuario y de la contraseña
+						}
+					});
+				});
+				
+		</script>
+
+
 	</body>
 </html>
